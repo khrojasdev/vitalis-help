@@ -1,9 +1,21 @@
 # Vitalis Help · prototipo
 
-Prototipo académico de ficha clínica ambulatoria para médicos, con dictado por voz y diagnóstico estructurado y estandarizado (SNOMED CT y CIE-11). Usa solo pacientes y datos ficticios.
+**Vitalis Help es un asistente de voz que ayuda a llenar la ficha clínica**: el médico dicta y Vitalis Help llena los recuadros, reconoce los diagnósticos y los estandariza con SNOMED CT y CIE-11 para que el médico los valide y firme. Usa solo pacientes y datos ficticios.
+
+En el prototipo hay dos cosas que se ven distintas a propósito:
+
+| | Qué es | Cómo se ve |
+|---|---|---|
+| **Ficha clínica** (ingreso, *Mis pacientes*, atención SOAP) | El sistema de la clínica, que Vitalis Help no reemplaza. Aquí se simula con «Clínica Demo». | Color verde azulado, logo de la clínica (cruz) |
+| **Vitalis Help** | El producto de este proyecto: la capa de voz sobre la ficha | Color fucsia y logo «V» con ondas de voz |
+
+**El botón de Vitalis Help** (abajo a la derecha, en todas las vistas) enciende el asistente y abre su panel:
+- **Apagado:** la ficha se usa a mano, sin micrófonos.
+- **Encendido:** aparecen el **dictado de la atención completa**, los **comandos de voz** (también con la tecla L), el **micrófono de cada recuadro**, el **diagnóstico asistido** (SNOMED CT y CIE-11) y la **prueba de micrófono**. En *Mis pacientes* permite **buscar y atender pacientes por voz** («atender a María González»).
+- Todo lo que Vitalis Help llena queda marcado **«Vitalis Help · revise»** hasta que el médico lo edita. «Analizar con Vitalis Help» o la tecla L lo encienden solos.
 
 ## Cómo abrirlo
-**En línea (celular u otro computador):** https://khrojasdev.github.io/vitalis-help/ — use Chrome o Edge y permita el micrófono. En la versión en línea todo funciona salvo los códigos CIE-11, que necesitan el servidor con la clave de la OMS (ver más abajo).
+**En línea (celular u otro computador):** https://khrojasdev.github.io/vitalis-help/ — use Chrome o Edge y permita el micrófono. Ahí todo funciona salvo los códigos CIE-11, que necesitan un servidor con la clave de la OMS. Para tener también la CIE-11 en línea, publique la app en Cloudflare (ver «CIE-11 en línea»).
 
 **En el computador, con CIE-11:** doble clic en `iniciar.bat` (instala los paquetes de Python la primera vez y abre http://localhost:8000).
 
@@ -22,7 +34,7 @@ La atención se registra en **cuatro vistas**, separando lo que **cuenta el paci
 Al analizar el diagnóstico también se revisan el relato del paciente y el examen físico. Lo que viene del relato del paciente aparece con la etiqueta **«Lo relató el paciente»**: es información que el médico decide si convierte en diagnóstico. Lo negado («se descarta ACV», «niega fiebre») aparece **tachado** en el texto y en la lista **«No se registrarán»**.
 
 ### Dictado de la atención completa
-Con **Dictar toda la atención** (junto al nombre del paciente) el médico dicta la atención de corrido, sin ir campo por campo. Al pulsar **Repartir en la ficha**, el texto se reparte solo en el relato del paciente (motivo, enfermedad actual, antecedentes, medicamentos, hábitos), los signos vitales y el examen físico, el cuadro del diagnóstico y el plan (indicaciones, exámenes, derivación, control, reposo, licencia y recetas). Cada campo llenado queda marcado **«Desde el dictado · revise»** hasta que el médico lo edite, se puede **deshacer el reparto** completo y el diagnóstico igual hay que analizarlo, validarlo y firmarlo: nada se firma solo.
+En el panel de Vitalis Help, pestaña **Dictado**, el médico dicta la atención de corrido, sin ir campo por campo. Al pulsar **Repartir en la ficha**, el texto se reparte solo en el relato del paciente (motivo, enfermedad actual, antecedentes, medicamentos, hábitos), los signos vitales y el examen físico, el cuadro del diagnóstico y el plan (indicaciones, exámenes, derivación, control, reposo, licencia y recetas). Cada campo llenado queda marcado **«Vitalis Help · revise»** hasta que el médico lo edite, se puede **deshacer el reparto** completo y el diagnóstico igual hay que analizarlo, validarlo y firmarlo: nada se firma solo.
 
 - **Sin IA (siempre disponible, también en línea):** reglas en `dictado.js`. Funcionan mejor si el médico nombra las secciones («motivo de consulta…», «el paciente refiere…», «antecedentes…», «usa…», «al examen…», «diagnóstico…», «indicaciones…», «exámenes…», «receta…», «control en un mes») y dice «punto» entre frases; también entienden dictados sin puntuación.
 - **Con IA (opcional):** si `servidor.py` está iniciado y el `.env` tiene `ANTHROPIC_API_KEY`, aparece la casilla **Repartir con IA** (modelo `IA_MODELO`, por defecto `claude-haiku-5-5`). Solo se envía el texto dictado; si la IA falla, se usan las reglas. Es para el prototipo con datos ficticios: en la clínica se usaría un modelo instalado en sus servidores.
@@ -30,7 +42,7 @@ Con **Dictar toda la atención** (junto al nombre del paciente) el médico dicta
 
 Es una herramienta de **dictado del médico** (micrófono de solapa o cintillo), no de escucha de la conversación con el paciente, que el proyecto dejó fuera del alcance por privacidad.
 
-El botón **Micrófono** (barra superior) permite elegir el micrófono de solapa o cintillo y probarlo durante 5 segundos: indica si la voz se capta bien, baja o saturada, y avisa si parece el micrófono del computador. El reconocimiento de voz del navegador usa el micrófono predeterminado; la elección queda guardada para cuando Whisper reemplace al navegador.
+La pestaña **Micrófono** del panel de Vitalis Help permite elegir el micrófono de solapa o cintillo y probarlo durante 5 segundos: indica si la voz se capta bien, baja o saturada, y avisa si parece el micrófono del computador. El reconocimiento de voz del navegador usa el micrófono predeterminado; la elección queda guardada para cuando Whisper reemplace al navegador.
 
 ## Archivos
 | Archivo | Qué contiene |
@@ -39,10 +51,11 @@ El botón **Micrófono** (barra superior) permite elegir el micrófono de solapa
 | `auth.js` | Médicos habilitados, sesión, control de acceso y almacenamiento |
 | `pacientes.html` + `pacientes.js` | Mis pacientes de hoy: elegir a quién atender y registrar pacientes nuevos |
 | `datos.js` | Agenda de cada médico, pacientes nuevos y estado de cada atención |
-| `ficha.html` + `app.js` | Ficha clínica SOAP: dictado, diagnóstico estructurado y grabación con botón (botón «Grabar» o botón del micrófono, tecla L) con comandos de voz |
+| `ficha.html` + `app.js` | Ficha clínica SOAP y las funciones de voz de Vitalis Help: dictado por campo, diagnóstico asistido y grabación con comandos de voz (tecla L o botón del micrófono de dictado) |
 | `microfono.js` | Panel «Micrófono»: elegir el micrófono y probar su nivel durante 5 segundos |
 | `dictado.js` | Dictado de la atención completa: reparte el texto en los campos (reglas y, opcionalmente, IA vía `servidor.py`) |
-| `config.js` | Direcciones del servidor (CIE-11 e IA) cuando la app está publicada en internet |
+| `vitalis.js` | Botón y panel de Vitalis Help (todas las vistas): encender/apagar, pestañas y búsqueda de pacientes por voz |
+| `config.js` | Direcciones del servidor (CIE-11 e IA) si la página y el servidor se publican en sitios distintos |
 | `snomed.js` | Catálogo de 343 conceptos SNOMED CT con sus frases en español |
 | `sinonimos.js` | Otras formas de decir cada enfermedad o síntoma (siglas, nombres coloquiales), para estandarizarlas en un solo concepto |
 | `styles.css` | Todos los estilos |
@@ -74,8 +87,29 @@ La clave de la OMS **nunca va en `app.js`**: la guarda `servidor.py`, que es el 
 
 Si abre la app con Live Server sin iniciar `servidor.py`, todo funciona igual, pero el código CIE-11 aparece como «sin conexión».
 
-### CIE-11 en la versión en línea
-GitHub Pages solo publica archivos: no puede ejecutar `servidor.py` ni guardar la clave de la OMS, por eso ahí el código CIE-11 aparece como «no disponible en la versión online». Para tenerlo en línea, publique `servidor.py` en un servicio que ejecute Python (por ejemplo Render o Railway) con las variables `ICD_CLIENT_ID`, `ICD_CLIENT_SECRET` y `CORS_ORIGINS=https://khrojasdev.github.io`, y escriba su dirección en `config.js` (`cie11Api: "https://…/api/cie11"`). Nunca escriba la clave en `config.js`.
+### CIE-11 en línea (Cloudflare Workers, gratis)
+GitHub Pages solo publica archivos: no puede guardar la clave de la OMS. Para tener la CIE-11 en línea, la app se publica en **Cloudflare Workers** con `worker/index.js`, que hace lo mismo que `servidor.py`: guarda la clave como secreto, pide el token a la OMS y entrega los códigos. La página y la CIE-11 quedan en la misma dirección, sin configurar nada más.
+
+1. **Clave de la OMS (gratis):** regístrese en https://icd.who.int/icdapi → *Register* → inicie sesión → *View API access key(s)*. Copie el **ClientId** y el **ClientSecret**.
+2. **Cuenta de Cloudflare (gratis):** https://dash.cloudflare.com/sign-up
+3. **Publicar** (en la carpeta del proyecto, con Node.js instalado):
+   ```
+   npx wrangler login
+   npx wrangler deploy
+   npx wrangler secret put ICD_CLIENT_ID
+   npx wrangler secret put ICD_CLIENT_SECRET
+   ```
+   `deploy` muestra la dirección (por ejemplo `https://vitalis-help.<su-cuenta>.workers.dev`). Cada `secret put` pide pegar el valor y se aplica de inmediato.
+4. **Opcional:**
+   - `npx wrangler secret put ANTHROPIC_API_KEY` activa «Repartir con IA» en el dictado completo.
+   - Para que también la página de GitHub Pages use esta CIE-11: `npx wrangler secret put CORS_ORIGINS` con el valor `https://khrojasdev.github.io`, y en `config.js` escriba `cie11Api: "https://vitalis-help.<su-cuenta>.workers.dev/api/cie11"`.
+
+`.assetsignore` impide que se publiquen `.env`, `servidor.py`, `iniciar.bat` y la configuración. Para probarlo en el computador antes de publicar: `npx wrangler dev` (usa las claves del archivo `.env`).
+
+| Archivo | Qué contiene |
+|---|---|
+| `worker/index.js` | Versión en línea de `servidor.py` (Cloudflare Workers): sirve la app y las rutas `/api/cie11` e `/api/ia` |
+| `wrangler.toml` + `.assetsignore` | Configuración de la publicación en Cloudflare y archivos que no se publican |
 
 | Archivo | Qué contiene |
 |---|---|

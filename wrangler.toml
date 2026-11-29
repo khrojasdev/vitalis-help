@@ -1,0 +1,10 @@
+# Vitalis Help · publicación en Cloudflare Workers (app + CIE-11 + IA opcional)
+# Pasos: README.md, sección «CIE-11 en línea».
+name = "vitalis-help"
+main = "worker/index.js"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+html_handling = "none"

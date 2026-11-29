@@ -1,7 +1,7 @@
 /* Vitalis Help · dictado de la atención completa
    El médico dicta toda la atención de una vez y, al terminar, el texto se reparte en los campos
    de la ficha (relato del paciente, examen físico, diagnóstico y plan). Nada se firma solo:
-   cada campo llenado queda marcado «Desde el dictado» para que el médico lo revise.
+   cada campo llenado queda marcado «Vitalis Help · revise» para que el médico lo revise.
 
    Dos formas de repartir:
    1. Reglas (siempre disponible, también en la versión publicada): reconoce las secciones que el
@@ -249,13 +249,7 @@ if (typeof module !== "undefined") module.exports = VitalisReparto;
   var VIT = { pas: "f_pas", pad: "f_pad", fc: "f_fc", fr: "f_fr", temp: "f_temp", sat: "f_sat", peso: "f_peso", talla: "f_talla" };
   var rec = null, escuchando = false, reloj = null, segs = 0, ejemplo = 0, copia = null, ia = { base: null, lista: false };
 
-  /* ---- Abrir y cerrar ---- */
-  function abrir(ver) {
-    $("dictPanel").hidden = !ver; $("dictBtn").setAttribute("aria-expanded", String(ver));
-    if (ver) { $("dictPanel").scrollIntoView({ block: "start", behavior: "smooth" }); probarIA(); } else detener();
-  }
-  $("dictBtn").addEventListener("click", function () { abrir($("dictPanel").hidden); });
-  $("dictCerrar").addEventListener("click", function () { abrir(false); });
+  /* ---- El panel vive en la pestaña «Dictado completo» de Vitalis Help (vitalis.js) ---- */
 
   /* ---- Micrófono continuo ---- */
   function estado(t, err) { var e = $("dictEstado"); e.textContent = t; e.className = "dict-estado" + (err ? " warn" : ""); }
@@ -303,7 +297,7 @@ if (typeof module !== "undefined") module.exports = VitalisReparto;
     if (ia.base !== null) return;
     var cfg = ((window.VITALIS_CONFIG || {}).iaApi || "").replace(/\/+$/, "");
     var local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-    var bases = cfg ? [cfg] : location.protocol === "file:" ? ["http://localhost:8000/api/ia"] : local ? ["/api/ia", "http://localhost:8000/api/ia"] : [];
+    var bases = cfg ? [cfg] : location.protocol === "file:" ? ["http://localhost:8000/api/ia"] : local ? ["/api/ia", "http://localhost:8000/api/ia"] : ["/api/ia"];
     ia.base = "";
     (function intentar(i) {
       if (i >= bases.length) { mostrarIA(); return; }
@@ -363,7 +357,7 @@ if (typeof module !== "undefined") module.exports = VitalisReparto;
   function resumen(hecho, via) {
     var E = F.esc;
     if (!hecho.length) { $("dictRes").innerHTML = '<p class="dict-vacio">No se reconoció nada para repartir. Nombre las secciones al dictar («motivo de consulta…», «al examen…», «diagnóstico…»).</p>'; return; }
-    $("dictRes").innerHTML = '<div class="dict-ok"><span><b>Se llenaron ' + hecho.length + " partes de la ficha</b> (" + E(via) + "). Revise cada una: quedan marcadas «Desde el dictado» hasta que las edite.</span>" +
+    $("dictRes").innerHTML = '<div class="dict-ok"><span><b>Se llenaron ' + hecho.length + " partes de la ficha</b> (" + E(via) + "). Revise cada una: quedan marcadas «Vitalis Help · revise» hasta que las edite.</span>" +
       '<span class="r"><button class="btn" type="button" id="dictDeshacer">Deshacer el reparto</button></span></div><ul class="dict-lista">' +
       hecho.map(function (h) { return '<li><span class="quien ' + (SECCION[h.k] === "paciente" ? "q-pac" : "q-med") + '">' + E(NOMBRES[h.k]) + "</span> <span>" + E(h.d.length > 160 ? h.d.slice(0, 157) + "…" : h.d) + '</span> <button class="btn mini" type="button" data-ir="' + SECCION[h.k] + '">Revisar</button></li>'; }).join("") +
       "</ul>" + (hecho.some(function (h) { return h.k === "dx"; }) ? '<p class="from">El diagnóstico quedó en el paso 1 de «Diagnóstico». Pulse «Analizar» ahí para validarlo y firmarlo: nada se firma solo.</p>' : "");
@@ -391,6 +385,7 @@ if (typeof module !== "undefined") module.exports = VitalisReparto;
     }
     if (b.getAttribute("data-ir")) { F.showSec(b.getAttribute("data-ir")); var m = document.querySelector("#sec-" + b.getAttribute("data-ir") + " .desde-dictado"); if (m) m.scrollIntoView({ block: "center" }); }
   });
+  window.VitalisDictado = { preparar: probarIA, detener: detener, escuchando: function () { return escuchando; } };
   // Al editar un campo llenado desde el dictado, deja de estar marcado
   document.addEventListener("input", function (e) { var b = e.target.closest && e.target.closest(".desde-dictado"); if (b && e.isTrusted) b.classList.remove("desde-dictado"); }, true);
 })();

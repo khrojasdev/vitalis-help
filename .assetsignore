@@ -1,0 +1,15 @@
+# Archivos que NO se publican como parte de la página (claves, servidor y configuración)
+.env
+.env.*
+*.py
+__pycache__
+requirements.txt
+iniciar.bat
+worker
+wrangler.toml
+.wrangler
+node_modules
+.git
+.gitignore
+.assetsignore
+.nojekyll

@@ -6,8 +6,8 @@
 (function () {
   "use strict";
   function $(id) { return document.getElementById(id); }
-  var btn = $("micCfgBtn"), pan = $("micPanel"), sel = $("micSel"), res = $("micRes"), bar = $("micBar"), test = $("micTest");
-  if (!btn || !pan) return;
+  var pan = $("micPanel"), sel = $("micSel"), res = $("micRes"), bar = $("micBar"), test = $("micTest");
+  if (!pan || !sel) return;
   var CLAVE = "vitalis_microfono", probando = false;
   // Nombres típicos de micrófonos integrados al computador o a la cámara
   var INTEGRADO = /(integrad|interno|internal|built-?in|array|realtek|laptop|port[aá]til|webcam|c[aá]mara|camera|conexant|intel.*smart sound)/i;
@@ -30,12 +30,8 @@
     });
   }
 
-  function abrir(ver) {
-    pan.hidden = !ver; btn.setAttribute("aria-expanded", String(ver));
-    if (ver) { listar(); test.focus(); }
-  }
-  btn.addEventListener("click", function () { abrir(pan.hidden); });
-  $("micClose").addEventListener("click", function () { abrir(false); btn.focus(); });
+  // El panel vive en la pestaña «Micrófono» de Vitalis Help (vitalis.js llama a listar() al abrirla)
+  window.VitalisMicrofono = { listar: listar };
   sel.addEventListener("change", function () { guardar(sel.value); msg(""); });
 
   test.addEventListener("click", function () {
@@ -75,5 +71,4 @@
       msg(m || ("No se pudo usar el micrófono: " + e.message), "warn");
     });
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pan.hidden) { abrir(false); btn.focus(); } });
 })();

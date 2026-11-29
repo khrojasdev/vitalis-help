@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vitalis Help · Mis pacientes</title>
+<title>Mis pacientes · Clínica Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
@@ -13,7 +13,7 @@
 <body>
 
 <div class="appbar"><div class="in pad">
-  <div class="sys"><i>VH</i>Vitalis Help · Ficha clínica electrónica</div>
+  <div class="sys"><i class="host-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg></i><span>Clínica Demo · <b>Ficha clínica electrónica</b></span></div>
   <div class="topr"><div class="who" data-usuario></div><button class="salir" type="button" data-salir>Cerrar sesión</button></div>
 </div></div>
 
@@ -56,6 +56,9 @@
   <p class="pac-pie">Prototipo académico · Pacientes y datos ficticios · <button class="link" type="button" id="reiniciar">Reiniciar demostración</button></p>
 </main>
 
+<button class="vh-fab vh-zone" id="vhFab" type="button" aria-expanded="false" aria-controls="vhPanel" title="Vitalis Help: asistente de voz para la ficha clínica"><svg class="vh-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 10.5l7 12 7-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.2 14.5v4M26.8 14.5v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/></svg><span class="vh-fab-txt"><b>Vitalis Help</b><i id="vhFabEstado">Apagado</i></span></button>
+<aside class="vh-panel vh-zone" id="vhPanel" hidden aria-labelledby="vhTit"><header class="vh-head"><svg class="vh-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 10.5l7 12 7-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.2 14.5v4M26.8 14.5v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/></svg><div><h2 id="vhTit">Vitalis Help</h2><p>Asistente de voz para la ficha clínica.</p></div><button class="vh-x" type="button" id="vhCerrar" aria-label="Cerrar panel de Vitalis Help">✕</button></header><div class="vh-switch"><span class="vh-luz" aria-hidden="true"></span><span id="vhEstadoTxt">Apagado</span><button class="btn" type="button" id="vhToggle">Encender</button></div><div class="vh-body"><section class="vh-tab" data-panel="buscar"><h3>Buscar paciente por voz</h3><p class="from">Pulse el micrófono y diga el nombre, el RUT o el número de ficha. Diga «atender a …» para abrir su atención directamente. Ej.: «atender a María González».</p><div class="vh-voz"><button class="mic" type="button" id="vhBuscarMic" aria-label="Buscar paciente por voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg></button><div class="dict-estado" id="vhBuscarEstado" aria-live="polite">Pulse el micrófono y hable.</div></div><p class="from">Para dictar la atención, abra la ficha de un paciente: ahí Vitalis Help ofrece el dictado completo, los comandos de voz y el diagnóstico asistido.</p></section></div></aside>
 <script src="pacientes.js"></script>
+<script src="vitalis.js"></script>
 </body>
 </html>

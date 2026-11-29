@@ -434,3 +434,113 @@ h2.sub:first-child{border-top:0;padding-top:0;margin-top:0}
 .field.desde-dictado>label::after,.field.desde-dictado>.flabel::after,.vital.desde-dictado>.flabel::after,.vital.desde-dictado>label::after{content:"Desde el dictado · revise";margin-left:8px;font-size:11px;font-weight:600;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:1px 8px;white-space:nowrap}
 tr.desde-dictado td{background:var(--warn-soft)}
 @media (max-width:600px){.dictbtn{margin-left:0;width:100%;justify-content:center}.dict-rec .mic{width:56px;height:56px}}
+
+/* =====================================================================
+   Ficha clínica (sistema de la clínica) vs. Vitalis Help (capa de voz)
+   La ficha usa el color de la clínica (--accent, verde azulado).
+   Todo lo de Vitalis Help usa su propio color (--vh) dentro de .vh-zone.
+   ===================================================================== */
+:root{--accent:#0F6B73;--accent-soft:#DDF0F1;--accent-ink:#FFFFFF;--vh:#A92D5C;--vh-soft:#F7E3EB;--vh-ink:#FFFFFF;--vh-ancho:440px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent:#62C7CE;--accent-soft:#173133;--accent-ink:#0B1A1B;--vh:#F07CA8;--vh-soft:#3A2230;--vh-ink:#1A0E14}}
+:root[data-theme="dark"]{--accent:#62C7CE;--accent-soft:#173133;--accent-ink:#0B1A1B;--vh:#F07CA8;--vh-soft:#3A2230;--vh-ink:#1A0E14}
+.vh-zone{--accent:var(--vh);--accent-soft:var(--vh-soft);--accent-ink:var(--vh-ink)}
+.vh-logo{width:28px;height:28px;flex:0 0 auto;color:var(--vh)}
+.vh-logo-sm{width:20px;height:20px}
+
+/* Marca de la clínica */
+.host-ico{width:26px;height:26px;border-radius:6px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-style:normal}
+.host-ico svg{width:16px;height:16px}
+.appbar .sys b{font-weight:600}
+.appbar .sys span{font-weight:500}
+.login-brand .host-ico{width:38px;height:38px;border-radius:9px}
+.login-brand .host-ico svg{width:22px;height:22px}
+.login-con{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;font-size:13.5px;color:var(--muted)}
+.login-con b{color:var(--vh)}
+
+/* Botón flotante de Vitalis Help (todas las vistas) */
+.vh-fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;
+  border:0;border-radius:999px;padding:8px 16px 8px 8px;background:var(--surface);color:var(--ink);cursor:pointer;
+  box-shadow:0 6px 22px rgba(20,24,34,.22),0 0 0 1.5px var(--vh) inset;font:inherit}
+.vh-fab .vh-logo{width:38px;height:38px}
+.vh-fab-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.vh-fab-txt b{font-size:14px}
+.vh-fab-txt i{font-style:normal;font-size:12px;color:var(--muted)}
+.vh-fab.on{background:var(--vh);color:var(--vh-ink)}
+.vh-fab.on .vh-logo{color:var(--vh-ink)}
+.vh-fab.on .vh-logo path{stroke:var(--vh)}
+.vh-fab.on .vh-fab-txt i{color:inherit;opacity:.85}
+.vh-fab.on .vh-fab-txt i::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
+.vh-fab:focus-visible{outline:3px solid var(--vh);outline-offset:3px}
+.vh-fab.pulso{animation:vhPulso 2s ease-out 3}
+@keyframes vhPulso{0%{box-shadow:0 6px 22px rgba(20,24,34,.22),0 0 0 1.5px var(--vh) inset,0 0 0 0 rgba(169,45,92,.45)}100%{box-shadow:0 6px 22px rgba(20,24,34,.22),0 0 0 1.5px var(--vh) inset,0 0 0 18px rgba(169,45,92,0)}}
+@media (prefers-reduced-motion: reduce){.vh-fab.pulso{animation:none}}
+body.con-demo .vh-fab{bottom:72px}
+body.hf .vh-fab,body.vh-panel-abierto .vh-fab{display:none}
+
+/* Panel lateral de Vitalis Help */
+.vh-panel{position:fixed;top:0;right:0;bottom:0;width:min(var(--vh-ancho),100vw);z-index:40;background:var(--surface);color:var(--ink);
+  border-left:3px solid var(--vh);box-shadow:-12px 0 32px rgba(20,24,34,.16);display:flex;flex-direction:column}
+.vh-head{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 10px}
+.vh-head .vh-logo{width:40px;height:40px}
+.vh-head h2{margin:0;font-size:18px;color:var(--vh)}
+.vh-head p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.vh-head>div{flex:1}
+.vh-x{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;width:36px;height:36px;border-radius:8px}
+.vh-x:hover{background:var(--surface-2)}
+.vh-switch{display:flex;align-items:center;gap:10px;margin:0 18px 10px;padding:8px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:13.5px}
+.vh-switch span:nth-child(2){flex:1}
+.vh-luz{width:10px;height:10px;border-radius:50%;background:var(--neg)}
+body.vh-on .vh-luz{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.vh-tabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.vh-tabs button{border:0;background:transparent;font:inherit;font-size:13.5px;color:var(--muted);padding:9px 10px;border-bottom:2.5px solid transparent;cursor:pointer;white-space:nowrap}
+.vh-tabs button[aria-selected=true]{color:var(--vh);border-bottom-color:var(--vh);font-weight:600}
+.vh-body{flex:1;overflow:auto;padding:14px 18px 24px}
+.vh-tab{display:flex;flex-direction:column;gap:12px}
+.vh-tab h3{margin:0;font-size:16px}
+.vh-tab .from{margin:0}
+.vh-tab .actions{padding:0;border:0;flex-wrap:wrap}
+.vh-tab .actions .r{flex-wrap:wrap}
+.vh-tab .dict-lista li{grid-template-columns:minmax(0,1fr) auto}
+.vh-tab .dict-lista li>span:nth-child(2){grid-column:1/-1;grid-row:2}
+.vh-tab .mp-row select{flex:1 1 100%;max-width:none}
+.vh-tab .mp-meter{max-width:none}
+.vh-grabar .hfbtn{border-color:var(--vh);color:var(--vh);font-size:15px;padding:10px 18px}
+.vh-grabar .hfbtn.on{background:var(--vh);color:var(--vh-ink)}
+.vh-cie{font-size:13.5px;padding:8px 12px;border-radius:8px;background:var(--surface-2);margin:0}
+.vh-cie.ok{background:var(--ok-soft);color:var(--ok)}
+.vh-cie.warn{background:var(--warn-soft);color:var(--warn)}
+.vh-voz{display:flex;align-items:center;gap:16px}
+.vh-voz .mic{width:64px;height:64px;flex:0 0 auto}
+.vh-voz .mic.on{animation:hfp 1.4s infinite}
+/* En pantallas anchas, el panel queda al lado de la ficha (no la tapa) */
+@media (min-width:1100px){
+  body.vh-panel-abierto{padding-right:var(--vh-ancho)}
+  body.vh-panel-abierto .demo,body.vh-panel-abierto .hfbar{right:var(--vh-ancho)}
+}
+/* En el celular, el panel sube desde abajo */
+@media (max-width:700px){
+  .vh-panel{top:auto;height:88vh;width:100vw;border-left:0;border-top:3px solid var(--vh);border-radius:16px 16px 0 0}
+  .vh-fab{padding:6px 12px 6px 6px}
+  .vh-fab .vh-logo{width:32px;height:32px}
+}
+
+/* Apagado: la ficha se usa a mano, sin micrófonos de Vitalis Help */
+body:not(.vh-on) .dict,body:not(.vh-on) .vh-solo{display:none!important}
+.vh-apagado-nota{font-size:13.5px;padding:10px 12px;border-radius:10px;background:var(--vh-soft);color:var(--ink)}
+body.vh-on .vh-apagado-nota{display:none}
+.dict{color:var(--vh);border-color:color-mix(in srgb,var(--vh) 35%,var(--line))}
+.dict.on{background:var(--vh);color:var(--vh-ink);border-color:var(--vh)}
+
+/* Diagnóstico asistido: cinta con la marca */
+.vh-cinta{display:flex;align-items:center;gap:10px;padding:8px 22px;background:var(--vh-soft);font-size:13px;color:var(--ink);border-bottom:1px solid var(--line)}
+.vh-cinta .vh-logo{width:22px;height:22px}
+.vh-cinta b{color:var(--vh)}
+.hfbar .vh-logo-sm{margin-right:2px}
+
+/* Lo que llenó Vitalis Help se marca con su color */
+.field.desde-dictado textarea,.field.desde-dictado select,.field.desde-dictado input,.vital.desde-dictado input,#txt.desde-dictado{box-shadow:0 0 0 2px var(--vh) inset}
+.field.desde-dictado>label::after,.field.desde-dictado>.flabel::after,.vital.desde-dictado>.flabel::after,.vital.desde-dictado>label::after{content:"Vitalis Help · revise";color:var(--vh);background:var(--vh-soft)}
+tr.desde-dictado td{background:var(--vh-soft)}
+body.con-demo .main{padding-bottom:150px}
+.pac{padding-bottom:110px}
+.vh-tabs button{padding:9px 8px;font-size:13px}

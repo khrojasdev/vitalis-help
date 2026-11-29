@@ -251,11 +251,12 @@ function cie11Get(ruta){
 function cie11Probar(){
   // 1) La dirección de config.js, si se configuró (servidor.py publicado en internet).
   // 2) En el computador: el mismo servidor (http://localhost:8000) o, con Live Server, el puerto 8000.
-  // 3) Publicada en internet sin servidor (por ejemplo GitHub Pages): no hay CIE-11 y se avisa.
+  // 3) Publicada en internet: el mismo sitio (/api/cie11), que existe si se publicó con el Worker de Cloudflare
+  //    (carpeta worker/). En GitHub Pages no existe: la CIE-11 aparece como no disponible.
   var cfg=((window.VITALIS_CONFIG||{}).cie11Api||"").replace(/\/+$/,"");
   var local=location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   CIE11.online=!local&&!cfg;
-  var bases=cfg?[cfg]:location.protocol==="file:"?["http://localhost:8000/api/cie11"]:local?["/api/cie11","http://localhost:8000/api/cie11"]:[];
+  var bases=cfg?[cfg]:location.protocol==="file:"?["http://localhost:8000/api/cie11"]:local?["/api/cie11","http://localhost:8000/api/cie11"]:["/api/cie11"];
   (function intentar(i){
     if(i>=bases.length){CIE11.estado="sin conexion";cie11Refrescar();return;}
     CIE11.base=bases[i];

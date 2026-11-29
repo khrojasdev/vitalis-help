@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vitalis Help · Ingreso</title>
+<title>Ingreso · Ficha clínica · Clínica Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
@@ -13,7 +13,7 @@
 
 <main class="login pad">
   <div class="login-card">
-    <div class="login-brand"><i>VH</i><div><b>Vitalis Help</b><span>Ficha clínica electrónica · Atención ambulatoria</span></div></div>
+    <div class="login-brand"><i class="host-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg></i><div><b>Clínica Demo</b><span>Ficha clínica electrónica · Atención ambulatoria</span></div></div>
     <h1>Acceso para médicos</h1>
     <p class="login-sub">Ingrese con su correo institucional para abrir la ficha clínica.</p>
 
@@ -39,9 +39,13 @@
     <div id="cuentas"></div>
   </section>
 
+  <p class="login-con vh-zone"><svg class="vh-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 10.5l7 12 7-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.2 14.5v4M26.8 14.5v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/></svg><span>Con asistente de voz <b>Vitalis Help</b></span></p>
   <p class="login-pie">Prototipo académico · Paciente y datos ficticios</p>
 </main>
 
+<button class="vh-fab vh-zone" id="vhFab" type="button" aria-expanded="false" aria-controls="vhPanel" title="Vitalis Help: asistente de voz para la ficha clínica"><svg class="vh-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 10.5l7 12 7-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.2 14.5v4M26.8 14.5v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/></svg><span class="vh-fab-txt"><b>Vitalis Help</b><i id="vhFabEstado">Apagado</i></span></button>
+<aside class="vh-panel vh-zone" id="vhPanel" hidden aria-labelledby="vhTit"><header class="vh-head"><svg class="vh-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 10.5l7 12 7-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.2 14.5v4M26.8 14.5v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/></svg><div><h2 id="vhTit">Vitalis Help</h2><p>Asistente de voz para la ficha clínica.</p></div><button class="vh-x" type="button" id="vhCerrar" aria-label="Cerrar panel de Vitalis Help">✕</button></header><div class="vh-switch"><span class="vh-luz" aria-hidden="true"></span><span id="vhEstadoTxt">Apagado</span><button class="btn" type="button" id="vhToggle">Encender</button></div><div class="vh-body"><section class="vh-tab" data-panel="info"><h3>¿Qué es Vitalis Help?</h3><p class="from">Es una capa de voz que trabaja sobre la ficha clínica de la clínica. El médico dicta la atención y Vitalis Help llena los recuadros, reconoce los diagnósticos y los codifica con SNOMED CT y CIE-11 para que el médico los valide y firme.</p><p class="from">Ingrese a la ficha clínica con su cuenta para usarlo.</p></section></div></aside>
 <script src="login.js"></script>
+<script src="vitalis.js"></script>
 </body>
 </html>
