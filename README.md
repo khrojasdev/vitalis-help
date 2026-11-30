@@ -15,7 +15,7 @@ En el prototipo hay dos cosas que se ven distintas a propósito:
 - Todo lo que Vitalis Help llena queda marcado **«Vitalis Help · revise»** hasta que el médico lo edita. «Analizar con Vitalis Help» o la tecla L lo encienden solos.
 
 ## Cómo abrirlo
-**En línea (celular u otro computador):** https://khrojasdev.github.io/vitalis-help/ — use Chrome o Edge y permita el micrófono. Ahí todo funciona salvo los códigos CIE-11, que necesitan un servidor con la clave de la OMS. Para tener también la CIE-11 en línea, publique la app en Cloudflare (ver «CIE-11 en línea»).
+**En línea (celular u otro computador):** **https://vitalis-help.khrvae.workers.dev** (Cloudflare, con la CIE-11) o la copia en https://khrojasdev.github.io/vitalis-help/ (que usa la CIE-11 de Cloudflare). Use Chrome o Edge y permita el micrófono. Los códigos CIE-11 aparecen cuando se cargan las claves de la OMS en Cloudflare (ver «CIE-11 en línea»).
 
 **En el computador, con CIE-11:** doble clic en `iniciar.bat` (instala los paquetes de Python la primera vez y abre http://localhost:8000).
 
@@ -90,19 +90,15 @@ Si abre la app con Live Server sin iniciar `servidor.py`, todo funciona igual, p
 ### CIE-11 en línea (Cloudflare Workers, gratis)
 GitHub Pages solo publica archivos: no puede guardar la clave de la OMS. Para tener la CIE-11 en línea, la app se publica en **Cloudflare Workers** con `worker/index.js`, que hace lo mismo que `servidor.py`: guarda la clave como secreto, pide el token a la OMS y entrega los códigos. La página y la CIE-11 quedan en la misma dirección, sin configurar nada más.
 
+La app ya está publicada en **https://vitalis-help.khrvae.workers.dev**. Para activar la CIE-11 ahí (y en GitHub Pages):
+
 1. **Clave de la OMS (gratis):** regístrese en https://icd.who.int/icdapi → *Register* → inicie sesión → *View API access key(s)*. Copie el **ClientId** y el **ClientSecret**.
-2. **Cuenta de Cloudflare (gratis):** https://dash.cloudflare.com/sign-up
-3. **Publicar** (en la carpeta del proyecto, con Node.js instalado):
-   ```
-   npx wrangler login
-   npx wrangler deploy
-   npx wrangler secret put ICD_CLIENT_ID
-   npx wrangler secret put ICD_CLIENT_SECRET
-   ```
-   `deploy` muestra la dirección (por ejemplo `https://vitalis-help.<su-cuenta>.workers.dev`). Cada `secret put` pide pegar el valor y se aplica de inmediato.
-4. **Opcional:**
-   - `npx wrangler secret put ANTHROPIC_API_KEY` activa «Repartir con IA» en el dictado completo.
-   - Para que también la página de GitHub Pages use esta CIE-11: `npx wrangler secret put CORS_ORIGINS` con el valor `https://khrojasdev.github.io`, y en `config.js` escriba `cie11Api: "https://vitalis-help.<su-cuenta>.workers.dev/api/cie11"`.
+2. Copie `.env.ejemplo` con el nombre **`.env`** y pegue ahí `ICD_CLIENT_ID` e `ICD_CLIENT_SECRET` (opcional: `ANTHROPIC_API_KEY` para «Repartir con IA»). El mismo `.env` sirve para `iniciar.bat`.
+3. Doble clic en **`configurar_claves_cloudflare.bat`**: sube las claves del `.env` a Cloudflare como secretos, sin mostrarlas. Se aplican de inmediato.
+
+**Volver a publicar** después de cambiar el código: doble clic en **`publicar_cloudflare.bat`** (si hay `.env`, también actualiza las claves). La primera vez en otro computador abre el navegador para iniciar sesión en Cloudflare. El detalle queda en `publicar_log.txt`.
+
+Lo mismo a mano, con Node.js: `npx wrangler deploy` y `npx wrangler secret put ICD_CLIENT_ID` / `ICD_CLIENT_SECRET`.
 
 `.assetsignore` impide que se publiquen `.env`, `servidor.py`, `iniciar.bat` y la configuración. Para probarlo en el computador antes de publicar: `npx wrangler dev` (usa las claves del archivo `.env`).
 
@@ -110,6 +106,8 @@ GitHub Pages solo publica archivos: no puede guardar la clave de la OMS. Para te
 |---|---|
 | `worker/index.js` | Versión en línea de `servidor.py` (Cloudflare Workers): sirve la app y las rutas `/api/cie11` e `/api/ia` |
 | `wrangler.toml` + `.assetsignore` | Configuración de la publicación en Cloudflare y archivos que no se publican |
+| `publicar_cloudflare.bat` | Doble clic: publica la app en Cloudflare (y sube las claves si hay `.env`) |
+| `configurar_claves_cloudflare.bat` | Doble clic: sube las claves del `.env` a Cloudflare como secretos |
 
 | Archivo | Qué contiene |
 |---|---|

@@ -4,6 +4,10 @@ name = "vitalis-help"
 main = "worker/index.js"
 compatibility_date = "2025-09-01"
 
+# Otras páginas que pueden usar la CIE-11 y la IA de este Worker (la copia en GitHub Pages)
+[vars]
+CORS_ORIGINS = "https://khrojasdev.github.io"
+
 [assets]
 directory = "."
 binding = "ASSETS"

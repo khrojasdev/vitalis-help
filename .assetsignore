@@ -4,7 +4,9 @@
 *.py
 __pycache__
 requirements.txt
-iniciar.bat
+*.bat
+*_log.txt
+*.pdf
 worker
 wrangler.toml
 .wrangler

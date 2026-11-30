@@ -255,8 +255,9 @@ function cie11Probar(){
   //    (carpeta worker/). En GitHub Pages no existe: la CIE-11 aparece como no disponible.
   var cfg=((window.VITALIS_CONFIG||{}).cie11Api||"").replace(/\/+$/,"");
   var local=location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  CIE11.online=!local&&!cfg;
-  var bases=cfg?[cfg]:location.protocol==="file:"?["http://localhost:8000/api/cie11"]:local?["/api/cie11","http://localhost:8000/api/cie11"]:["/api/cie11"];
+  CIE11.online=!local;
+  // En el computador manda el servidor local (iniciar.bat); en internet, la dirección de config.js o el mismo sitio
+  var bases=location.protocol==="file:"?["http://localhost:8000/api/cie11"]:local?["/api/cie11","http://localhost:8000/api/cie11"]:cfg?[cfg]:["/api/cie11"];
   (function intentar(i){
     if(i>=bases.length){CIE11.estado="sin conexion";cie11Refrescar();return;}
     CIE11.base=bases[i];

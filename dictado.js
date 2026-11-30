@@ -297,7 +297,7 @@ if (typeof module !== "undefined") module.exports = VitalisReparto;
     if (ia.base !== null) return;
     var cfg = ((window.VITALIS_CONFIG || {}).iaApi || "").replace(/\/+$/, "");
     var local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-    var bases = cfg ? [cfg] : location.protocol === "file:" ? ["http://localhost:8000/api/ia"] : local ? ["/api/ia", "http://localhost:8000/api/ia"] : ["/api/ia"];
+    var bases = location.protocol === "file:" ? ["http://localhost:8000/api/ia"] : local ? ["/api/ia", "http://localhost:8000/api/ia"] : cfg ? [cfg] : ["/api/ia"];
     ia.base = "";
     (function intentar(i) {
       if (i >= bases.length) { mostrarIA(); return; }
